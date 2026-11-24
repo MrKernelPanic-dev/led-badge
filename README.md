@@ -53,6 +53,7 @@ The badge cannot update a single slot: every upload rewrites all 8. The scripts 
 ```sh
 ./xmas.py --snow                 # badge = snow only
 ./stork.py "Bienvenue" --slot 2  # slot 1 = snow, slot 2 = storks
+./fox.py --hunt --slot 3         # slots 1-2 kept, slot 3 = fox
 ```
 
 ### Plain text: `badge.py`
@@ -108,6 +109,21 @@ speed 7).
 
 Accepts the same options as `badge.py`, including `--slot` (default brightness: 50%).
 The drawings are ASCII art in `stork.py`: `STORK` (standing), `FLIGHT_BODY` and `WINGS` (flight, one wing position per frame).
+
+
+### Fox: `fox.py`
+
+```sh
+./fox.py                    # sitting fox, static
+./fox.py "Bonjour"          # sitting fox followed by a scrolling text
+./fox.py --hunt             # hunting fox animation
+./fox.py --hunt --preview   # preview in the terminal, nothing sent
+```
+
+With `--hunt`, the fox goes mousing on a snow line
+
+Accepts the same options as `badge.py`, including `--slot` (default brightness: 50%).
+The drawings are ASCII art in `fox.py`: `FOX` (sitting, full height) and the small hunting poses `STAND`, `STEP`, `LISTEN`, `CROUCH`, `LEAP`, `APEX`, `DIVE`, `BURIED`.
 
 ## Writing your own messages
 

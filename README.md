@@ -52,6 +52,7 @@ The badge cannot update a single slot: every upload rewrites all 8. The scripts 
 
 ```sh
 ./xmas.py --snow                 # badge = snow only
+./stork.py "Bienvenue" --slot 2  # slot 1 = snow, slot 2 = storks
 ```
 
 ### Plain text: `badge.py`
@@ -91,6 +92,22 @@ One flag per show, without any flag, all four are sent. Selected shows always go
 | `--scene` | tree, gift and snowman in `snowflake` mode |
 
 The drawings are ASCII art at the top of `xmas.py` (`#` = LED on, `o` = blinking light): edit them in place.
+
+### Text between two storks: `stork.py`
+
+```sh
+./stork.py "Bienvenue"              # scroll left (50% brightness)
+./stork.py "Hi" -m fixed            # static, if it fits in 44 columns
+./stork.py "Bienvenue" --fly        # flying storks animation
+./stork.py "Bienvenue" --preview    # preview in the terminal, nothing sent
+```
+
+By default, shows the text between two standing storks in profile, facing each other.
+With `--fly`, both storks fly from right to left with flapping wings, the text between them (`animation` mode, 2 columns per frame; default
+speed 7).
+
+Accepts the same options as `badge.py`, including `--slot` (default brightness: 50%).
+The drawings are ASCII art in `stork.py`: `STORK` (standing), `FLIGHT_BODY` and `WINGS` (flight, one wing position per frame).
 
 ## Writing your own messages
 

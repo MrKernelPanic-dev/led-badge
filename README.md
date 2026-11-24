@@ -50,6 +50,10 @@ The badge cannot update a single slot: every upload rewrites all 8. The scripts 
 - without `--slot`, the whole badge is replaced by the new message(s) and the copy is reset
 - with `--slot N`, the message(s) go to slot N (then N+1, when a script sends several) and the other slots are rewritten from the copy.
 
+```sh
+./xmas.py --snow                 # badge = snow only
+```
+
 ### Plain text: `badge.py`
 
 ```sh
@@ -66,6 +70,27 @@ The badge cannot update a single slot: every upload rewrites all 8. The scripts 
 | `--border` | | | Animated border |
 
 Plus the [common options](#common-options-and-slots).
+
+### Christmas program: `xmas.py`
+
+```sh
+./xmas.py                      # all four shows (50% brightness)
+./xmas.py --snow               # snow only
+./xmas.py --greeting --twinkle # two shows, in program order
+./xmas.py --scene --slot 5     # scene in slot 5, other slots kept
+./xmas.py --preview            # preview in the terminal, nothing sent
+```
+
+One flag per show, without any flag, all four are sent. Selected shows always go in this order, to consecutive slots (from `--slot`, or from slot 1):
+
+| Flag | Show |
+|---|---|
+| `--greeting` | "Joyeux Noël" scrolling between two snowflakes |
+| `--snow` | snow falling on a tree and a snowman (animation) |
+| `--twinkle` | tree with twinkling lights, between a star and a gift (animation) |
+| `--scene` | tree, gift and snowman in `snowflake` mode |
+
+The drawings are ASCII art at the top of `xmas.py` (`#` = LED on, `o` = blinking light): edit them in place.
 
 ## Writing your own messages
 
